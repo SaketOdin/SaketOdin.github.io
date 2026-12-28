@@ -78,10 +78,11 @@ const contact = `<section class="band end" id="contact"><h2>Looking for an archi
 
 page('index.html', {
   title: 'Saket Gupta, Technical Architect', nav: 'Home',
-  body: `<section class="band hello"><p class="who"><b>Saket Gupta</b> Technical Architect, Pune, India</p>
+  body: `<section class="band hello"><div><p class="who"><b>Saket Gupta</b> Technical Architect, Pune, India</p>
 <h1>I architect insurance platforms and build the AI that improves them.</h1>
 <p class="lead">Senior Manager and Technical Architect at Duck Creek Technologies, with nearly 15 years in enterprise technology. I’ve taken policy platforms live for insurers in Australia and the US, and the AI agents I build are now used by our delivery team and 2 client accounts.</p>
-<div class="acts">${hasCv ? `<a class="btn main" href="${SITE.cv}" download>Download CV</a><a class="btn" href="experience/">View experience</a>` : '<a class="btn main" href="experience/">View experience</a>'}<a class="btn" href="projects/">View projects</a><a class="btn" href="${SITE.linkedin}">LinkedIn</a></div></section>
+<div class="acts">${hasCv ? `<a class="btn main" href="${SITE.cv}" download>Download CV</a><a class="btn" href="experience/">View experience</a>` : '<a class="btn main" href="experience/">View experience</a>'}<a class="btn" href="projects/">View projects</a><a class="btn" href="${SITE.linkedin}">LinkedIn</a></div></div>
+<img src="img/saket-gupta.jpg" width="351" height="351" alt="Saket Gupta"></section>
 <section class="band figs" aria-label="Impact in numbers">${FIGURES.map(([n, t]) => `<p><b>${n}</b>${esc(t)}</p>`).join('')}</section>
 ${contact}`,
 });
