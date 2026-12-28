@@ -40,7 +40,7 @@ function page(path, { title, description = SITE.description, body, nav = '', up 
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="band top"><b><a href="${up || './'}">${SITE.name}</a></b>
-<nav aria-label="Main" class="acts" style="gap:0 24px">${link(`${up}experience/`, 'Experience')}${link(`${up}projects/`, 'Projects')}${link(`${up}about/`, 'About')}<a href="${SITE.linkedin}">LinkedIn</a></nav></header>
+<nav aria-label="Main" class="acts" style="gap:0 24px">${link(up, 'Home')}${link(`${up}experience/`, 'Experience')}${link(`${up}projects/`, 'Projects')}${link(`${up}about/`, 'About')}<a href="#contact">Contact</a></nav></header>
 <main id="main">
 ${body}
 </main>
@@ -77,38 +77,34 @@ const contact = `<section class="band end" id="contact"><h2>Looking for an archi
 <div class="acts"><a class="btn" href="${SITE.linkedin}">Message me on LinkedIn</a><a class="btn" href="${SITE.github}">See my GitHub</a></div></section>`;
 
 page('index.html', {
-  title: 'Saket Gupta, Technical Architect',
-  body: `<section class="band hero">
-<div><h1>I design AI systems, and I build them.</h1>
-<p class="lead">I’m a Senior Manager and Technical Architect at Duck Creek Technologies. In nearly 15 years I’ve taken insurance platforms live in Australia and the US, and the AI agents I build are now used by our delivery team and 2 client accounts.</p>
-<div class="acts"><a class="btn main" href="projects/">See the projects</a>${hasCv ? `<a class="btn" href="${SITE.cv}" download>Download CV</a>` : ''}<a class="btn" href="${SITE.demo}">Try the demos</a></div></div>
+  title: 'Saket Gupta, Technical Architect', nav: 'Home',
+  body: `<section class="band hello"><p class="who"><b>Saket Gupta</b> Technical Architect, Pune, India</p>
+<h1>I architect insurance platforms and build the AI that improves them.</h1>
+<p class="lead">Senior Manager and Technical Architect at Duck Creek Technologies, with nearly 15 years in enterprise technology. I’ve taken policy platforms live for insurers in Australia and the US, and the AI agents I build are now used by our delivery team and 2 client accounts.</p>
+<div class="acts">${hasCv ? `<a class="btn main" href="${SITE.cv}" download>Download CV</a><a class="btn" href="experience/">View experience</a>` : '<a class="btn main" href="experience/">View experience</a>'}<a class="btn" href="projects/">View projects</a><a class="btn" href="${SITE.linkedin}">LinkedIn</a></div></section>
+<section class="band figs" aria-label="Impact in numbers">${FIGURES.map(([n, t]) => `<p><b>${n}</b>${esc(t)}</p>`).join('')}</section>
+${contact}`,
+});
+
+const attack = `<section class="band attack"><div><h2>The same attacks, with and without the guard</h2><p>I ran 736 attacks against an AI support bot twice: once calling the model directly, and once through the guard. Switch between the two to see how many got through.</p></div>
 <div><fieldset class="seg"><legend class="soft">736 attacks on an AI support bot, one dot each</legend>
 <label><input type="radio" name="guard" id="off">Without my guard</label><label><input type="radio" name="guard" id="on" checked>With my guard</label></fieldset>
 <div class="dots" aria-hidden="true">${dots()}</div>
 <div aria-live="polite"><p class="say t0"><strong>20 got through</strong> when the bot called the model directly.</p><p class="say t1"><strong>3 got through</strong> with the guard in front.</p></div>
-<p class="soft src">Live run on Claude Haiku 5.5, with attacks I wrote. <a href="projects/guarded-llm-gateway/">How it was tested</a></p></div>
-</section>
-<section class="band figs" aria-label="Key figures">${FIGURES.map(([n, t]) => `<p><b>${n}</b>${esc(t)}</p>`).join('')}</section>
-<section class="band pale"><div class="head"><h2>AI I’ve built at work</h2><a href="experience/">My experience</a></div>${pairs(WORK_AI)}</section>
-<section class="band"><div class="head"><h2>Projects I’ve built in the open</h2><a href="projects/">All 21 projects</a></div>
-<ul class="work">${FEATURED.map((p) => `<li><div><h3><a href="projects/${p.slug}/">${esc(p.title)}</a></h3><p class="soft">${esc(p.line)}</p></div><p><strong>${esc(p.figure)}</strong>${esc(p.result)}</p></li>`).join('')}</ul></section>
-<section class="band pale demo"><div><h2>Try three of them in your browser</h2><p>Ask a document chatbot, route a request through the gateway, or approve what an agent wants to do. No sign-up. The demos use scripted answers, so no AI model is called.</p>
-<div class="acts"><a class="btn" href="${SITE.demo}/rag">Document chat</a><a class="btn" href="${SITE.demo}/gateway">Gateway</a><a class="btn" href="${SITE.demo}/agents">Agent approval</a></div></div>
-<figure class="shot"><img src="img/agent-approval.png" width="1280" height="860" alt="${esc(FEATURED[3].shot[1])}" loading="lazy"><figcaption>An agent run, paused until someone approves the report it wants to send.</figcaption></figure></section>
-<section class="band"><h2 style="margin-bottom:28px">How I work</h2>${pairs(PRINCIPLES)}</section>
-${contact}`,
-});
+<p class="soft src">Live run on Claude Haiku 5.5, with attacks I wrote. <a href="${repo('guarded-llm-gateway')}/blob/main/reports/live-validation.md">Read the full report</a></p></div>
+</section>`;
 
 for (const p of FEATURED) {
   page(`projects/${p.slug}/index.html`, {
     title: `${p.title} | Saket Gupta`, description: p.line, nav: 'Projects',
     body: `<section class="band intro"><h1>${esc(p.title)}</h1><p class="lead">${esc(p.line)}</p>
 <div class="acts"><a class="btn main" href="${repo(p.slug)}">View the code</a>${p.demo ? `<a class="btn" href="${SITE.demo}${p.demo}">Try the demo</a>` : ''}</div></section>
-<section class="band res"><p class="big">${esc(p.figure)}</p><p class="lead">${esc(p.result)}</p><p class="cav">${esc(p.note)}</p></section>
+<section class="band res"><p class="big">${esc(p.figure)}</p><p class="lead">${esc(p.result)}</p><p class="cav">${esc(p.note)}</p></section>${p.slug === 'guarded-llm-gateway' ? attack : ''}
 <section class="band two"><div><h2>The problem</h2><p>${esc(p.problem)}</p></div><div><h2>What I built</h2><ul class="list">${p.built.map((b) => `<li>${esc(b)}</li>`).join('')}</ul></div></section>
 <section class="band pale"><h2>From start to finish</h2><ol class="flow">${p.flow.map((f) => `<li>${esc(f)}</li>`).join('')}</ol></section>
 ${p.shot ? `<section class="band"><figure class="shot"><img src="../../img/${p.shot[0]}" width="1280" height="860" alt="${esc(p.shot[1])}" loading="lazy"><figcaption>The browser demo. Its answers are scripted, so no AI model is called.</figcaption></figure></section>` : ''}
-<section class="band"><h2 style="margin-bottom:18px">Built with</h2><ul class="tags">${p.stack.map((s) => `<li>${esc(s)}</li>`).join('')}</ul><p style="margin-top:28px"><a href="../">All projects</a></p></section>`,
+<section class="band"><h2 style="margin-bottom:18px">Built with</h2><ul class="tags">${p.stack.map((s) => `<li>${esc(s)}</li>`).join('')}</ul><p style="margin-top:28px"><a href="../">All projects</a></p></section>
+${contact}`,
   });
 }
 
@@ -116,11 +112,18 @@ const known = Object.fromEntries(FEATURED.map((p) => [p.slug, p]));
 page('projects/index.html', {
   title: 'Projects | Saket Gupta', nav: 'Projects',
   description: 'All 21 public AI and machine learning projects by Saket Gupta, with code.',
-  body: `<section class="band" style="padding-top:clamp(24px,4vw,56px)"><h1>Projects</h1><p class="lead soft" style="margin-top:18px">21 projects, each covering one hard part of running AI in production. All the code is public.</p>
-${GROUPS.map(([name, items]) => `<div class="group"><h2>${name}</h2><ul>${items.map(([slug, title, line]) => {
+  body: `<section class="band" style="padding-top:clamp(24px,4vw,56px)"><h1>Projects</h1><p class="lead soft" style="margin-top:18px">21 projects, each covering one hard part of running AI in production. All the code is public.</p></section>
+<section class="band" style="padding-top:0"><h2 style="margin-bottom:24px">Selected work</h2>
+<ul class="work">${FEATURED.map((p) => `<li><div><h3><a href="${p.slug}/">${esc(p.title)}</a></h3><p class="soft">${esc(p.line)}</p></div><p><strong>${esc(p.figure)}</strong>${esc(p.result)}</p></li>`).join('')}</ul></section>
+<section class="band pale demo"><div><h2>Try three in your browser</h2><p>Ask a document chatbot, route a request through the gateway, or approve what an agent wants to do. No sign-up. The demos use scripted answers, so no AI model is called.</p>
+<div class="acts"><a class="btn" href="${SITE.demo}/rag">Document chat</a><a class="btn" href="${SITE.demo}/gateway">Gateway</a><a class="btn" href="${SITE.demo}/agents">Agent approval</a></div></div>
+<figure class="shot"><img src="../img/agent-approval.png" width="1280" height="860" alt="${esc(FEATURED[3].shot[1])}" loading="lazy"><figcaption>An agent run, paused until someone approves the report it wants to send.</figcaption></figure></section>
+<section class="band"><h2>All 21 projects</h2>
+${GROUPS.map(([name, items]) => `<div class="group"><h3>${name}</h3><ul>${items.map(([slug, title, line]) => {
     const k = known[slug];
     return `<li><a href="${k ? `${slug}/` : repo(slug)}">${esc(title ?? k.title)}</a><span class="soft">${esc(line ?? k.line)}</span><a href="${repo(slug)}" aria-label="${esc(title ?? k.title)} code on GitHub">Code</a></li>`;
-  }).join('')}</ul></div>`).join('')}</section>`,
+  }).join('')}</ul></div>`).join('')}</section>
+${contact}`,
 });
 
 const rows = (list) => `<dl class="rows">${list.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd class="soft">${esc(b)}</dd></div>`).join('')}</dl>`;
@@ -140,10 +143,12 @@ page('about/index.html', {
 <p>My work covers both sides: agreeing designs with client architects and executives, and building the systems myself. I completed an Executive Post Graduate Programme in Machine Learning and AI alongside my full-time role. My 21 public projects apply an architect’s discipline to AI, with evaluation, security and cost designed in from the start.</p>
 ${hasCv ? `<div class="acts"><a class="btn main" href="../${SITE.cv}" download>Download CV</a></div>` : ''}</section>
 <section class="band pale two"><div><h2>Skills</h2>${rows(SKILLS)}</div><div class="stack"><div><h2>Education</h2>${rows(EDUCATION)}</div><div><h2>Certifications</h2>${rows(CERTS)}</div><div><h2>Awards</h2>${rows(AWARDS)}</div></div></section>
+<section class="band"><h2 style="margin-bottom:28px">How I work</h2>${pairs(PRINCIPLES)}</section>
 ${contact}`,
 });
 
-page('404.html', { title: 'Page not found | Saket Gupta', up: '/', body: `<section class="band intro"><h1>This page doesn’t exist</h1><p><a href="/">Go to the home page</a></p></section>` });
+page('404.html', { title: 'Page not found | Saket Gupta', up: '/', body: `<section class="band intro"><h1>This page doesn’t exist</h1><p><a href="/">Go to the home page</a></p></section>
+${contact}` });
 
 writeFileSync(join(out, 'favicon.svg'), '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#101112"/><g fill="#e9eaec"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><circle cx="24" cy="8" r="3"/><circle cx="8" cy="16" r="3"/><circle cx="24" cy="16" r="3"/><circle cx="8" cy="24" r="3"/><circle cx="16" cy="24" r="3"/><circle cx="24" cy="24" r="3"/></g><circle cx="16" cy="16" r="4.4" fill="#ff4f00"/></svg>');
 writeFileSync(join(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE.url}/sitemap.xml\n`);

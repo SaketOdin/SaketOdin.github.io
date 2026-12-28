@@ -24,8 +24,8 @@ for (const f of readdirSync(dist, { recursive: true }).filter((n) => n.endsWith(
 const slugs = GROUPS.flatMap(([, items]) => items.map(([s]) => s));
 if (slugs.length !== 21 || new Set(slugs).size !== 21) errors.push(`expected 21 projects, found ${slugs.length}`);
 for (const p of FEATURED) if (!slugs.includes(p.slug)) errors.push(`${p.slug} is missing from the project list`);
-const home = readFileSync(join(dist, 'index.html'), 'utf8');
-const n = (re) => (home.match(re) ?? []).length;
+const gateway = readFileSync(join(dist, 'projects/guarded-llm-gateway/index.html'), 'utf8');
+const n = (re) => (gateway.match(re) ?? []).length;
 if (n(/<i[ >]/g) !== 736 || n(/<i class=[bd]>/g) !== 20 || n(/<i class=[bg]>/g) !== 3) errors.push('attack dots do not match the results');
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
 console.log(`OK: ${links} internal links, 21 projects, attack dots match`);

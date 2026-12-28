@@ -13,9 +13,11 @@ export const SITE = {
 
 // Career facts come from the CV. Client names are left out on purpose: this page is public.
 export const FIGURES = [
-  ['64%', 'faster quote creation (7.5 to 2.7 seconds) at a top-5 Australian insurer, which cleared a go-live blocker'],
-  ['80', 'integrations directed for a Tier-1 US personal lines insurer'],
-  ['~500 hours', 'saved a year by AI agents I built, used by 2 client accounts for daily production monitoring'],
+  ['64%', 'faster quote creation at a top-5 Australian insurer'],
+  ['80', 'integrations directed for a Tier-1 US insurer'],
+  ['~500', 'hours saved a year by AI agents I built'],
+  ['8', 'engineers in the team I lead'],
+  ['21', 'public AI and machine learning projects'],
 ];
 
 export const WORK_AI = [
