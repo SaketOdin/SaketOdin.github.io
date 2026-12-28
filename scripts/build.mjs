@@ -1,5 +1,6 @@
 // Builds the static site into dist/. No dependencies: node scripts/build.mjs
-import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE, FIGURES, PRINCIPLES, WORK_AI, JOBS, EDUCATION, CERTS, AWARDS, SKILLS, FEATURED, GROUPS } from '../src/data.mjs';
@@ -14,6 +15,8 @@ cpSync(join(root, 'src/style.css'), join(out, 'style.css'));
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const repo = (slug) => `${SITE.github}/${slug}`;
 const hasCv = existsSync(join(root, 'public', SITE.cv));
+// The address changes whenever the file does, so a browser never pairs a new page with an old saved file.
+const versioned = (file, from = 'public') => `${file}?v=${createHash('sha256').update(readFileSync(join(root, from, file), 'utf8').replace(/\r/g, '')).digest('hex').slice(0, 8)}`;
 const pages = [];
 
 function page(path, { title, description = SITE.description, body, nav = '', up = '../'.repeat(path.split('/').length - 1) }) {
@@ -35,7 +38,7 @@ function page(path, { title, description = SITE.description, body, nav = '', up 
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${up}favicon.svg" type="image/svg+xml">
 <link rel="preload" href="${up}fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${up}style.css">
+<link rel="stylesheet" href="${up}${versioned('style.css', 'src')}">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -82,7 +85,7 @@ page('index.html', {
 <h1>I architect insurance platforms and build the AI that improves them.</h1>
 <p class="lead">Senior Manager and Technical Architect at Duck Creek Technologies, with nearly 15 years in enterprise technology. I’ve taken policy platforms live for insurers in Australia and the US, and the AI agents I build are now used by our delivery team and 2 client accounts.</p>
 <div class="acts">${hasCv ? `<a class="btn main" href="${SITE.cv}" download>Download CV</a><a class="btn" href="experience/">View experience</a>` : '<a class="btn main" href="experience/">View experience</a>'}<a class="btn" href="projects/">View projects</a><a class="btn" href="${SITE.linkedin}">LinkedIn</a></div></div>
-<img src="img/saket-gupta.jpg" width="351" height="351" alt="Saket Gupta"></section>
+<img src="${versioned('img/saket-gupta.jpg')}" width="351" height="351" alt="Saket Gupta"></section>
 <section class="band figs" aria-label="Impact in numbers">${FIGURES.map(([n, t]) => `<p><b>${n}</b>${esc(t)}</p>`).join('')}</section>
 ${contact}`,
 });

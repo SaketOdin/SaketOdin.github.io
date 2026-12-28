@@ -9,13 +9,15 @@ const errors = [];
 let links = 0;
 for (const f of readdirSync(dist, { recursive: true }).filter((n) => n.endsWith('.html'))) {
   const html = readFileSync(join(dist, f), 'utf8');
-  for (const [, ref] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
+  for (const [, raw] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
+    const ref = raw.split('?')[0];
     if (/^(https?:|#)/.test(ref)) continue;
     links++;
     let target = ref.startsWith('/') ? join(dist, ref) : resolve(dirname(join(dist, f)), ref);
     if (ref.endsWith('/')) target = join(target, 'index.html');
     if (!existsSync(target)) errors.push(`${f}: broken link ${ref}`);
   }
+  if (!/style\.css\?v=[0-9a-f]{8}"/.test(html)) errors.push(`${f}: style file has no version`);
   const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
   if (new Set(ids).size !== ids.length) errors.push(`${f}: duplicate id`);
   if (/\+91|\b\d{10}\b/.test(html)) errors.push(`${f}: phone number`);
